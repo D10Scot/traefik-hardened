@@ -38,4 +38,4 @@ at traefik 3.8.0 carries a GPL, LGPL, AGPL, EPL or CDDL licence as its primary l
 
 The embedded dashboard (`webui/`) is bundled from npm packages (React and others) into the binary. Their licence notices
 are **not** collected here: doing so needs a Node and yarn build stage, which this repository deliberately does not run (see
-`docs/known-defects.md`, KD-005). Neither the DHI image nor the upstream release image ships them either.
+`docs/known-defects.md`, KD-005, and the `9.1-dependency-notices` exception in `hardening.yaml`). Neither the DHI image nor the upstream release image ships them either.

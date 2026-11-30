@@ -26,6 +26,25 @@ docker run -d --name traefik \
   ghcr.io/d10scot/traefik:latest
 ```
 
+Compose (mirrors `hardening.yaml`: user, `read_only`, `writable`, `cap_add: []`, `ports`):
+
+```yaml
+services:
+  traefik:
+    image: ghcr.io/d10scot/traefik:latest
+    user: "65532:65532"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:8443:8443"
+```
+
 Verify before running: [docs/VERIFY.md](docs/VERIFY.md).
 
 Things to know when you deploy it:
@@ -40,6 +59,7 @@ Things to know when you deploy it:
 * **Health check.** The image has no `HEALTHCHECK` (it works only when `ping` is enabled). With ping enabled on an entrypoint:
 
   ```yaml
+  # add under the compose service above
   healthcheck:
     test: ["CMD", "/usr/bin/traefik", "healthcheck", "--ping"]
     interval: 30s
@@ -61,5 +81,5 @@ MIT has no source-offer obligation; its one obligation is that the copyright and
 satisfies by shipping upstream's `LICENSE.md` at `/usr/share/doc/traefik/LICENSE.md`. The binary statically links Go modules and the Go
 runtime; the licence, notice and patent files of every linked module (read from the binary, not from upstream's `go.mod`) are shipped under
 `/usr/share/doc/traefik/licenses/`, with source locations for MPL-2.0 modules in `/usr/share/doc/traefik/NOTICES.md` ([NOTICES.md](NOTICES.md)).
-The notices for the npm packages bundled into the dashboard are not collected (known gap, KD-005). DHI's build definitions are Apache-2.0;
+The notices for the npm packages bundled into the dashboard are not collected (KD-005, exception `9.1-dependency-notices`, owner acceptance pending). DHI's build definitions are Apache-2.0;
 the packages inside the image stay under their upstream licences.

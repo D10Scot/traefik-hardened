@@ -31,3 +31,6 @@ exceptions:
   - rule: "9.1-revision-label"
     reason: "STANDARD 9.1 lists org.opencontainers.image.revision; build args are not an input of the central workflow and the executable is not built from a commit here. See known-defects KD-008."
     expires: 2027-02-28
+  - rule: "9.1-dependency-notices"
+    reason: "STANDARD 9.1 requires the licence and NOTICE of vendored Node packages. The npm packages bundled into the embedded dashboard (webui/) are not collected: the yarn.lock checksum covers yarn's repacked cache zip, not the npm tarball, so it cannot verify a download, and a Node/yarn stage would widen the trust surface. Needs the owner's explicit acceptance before merge. See known-defects KD-005."
+    expires: 2027-02-28
