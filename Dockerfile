@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 # Mode W (verify-and-wrap): the executable is DHI's traefik, byte for byte. This file adds licence notices and metadata only.
 # renovate: datasource=docker depName=dhi.io/traefik versioning=semver-coerced extractVersion=^(?<version>\d+\.\d+)-debian13$
-ARG APP_VERSION=3.8
+ARG APP_VERSION=3.7
 
 # Stage 1: the same pinned DHI image, used only as a source of the binary to inspect (must equal the final FROM below).
 FROM dhi.io/traefik:3.8-debian13@sha256:17238058dd7ef49c64d29b520297cee8cc06b27ef4f01ce379cb0fcc5e9b12bc AS upstream
