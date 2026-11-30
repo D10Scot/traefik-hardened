@@ -1,0 +1,27 @@
+mode: W
+user: "65532:65532"
+read_only: true
+writable:
+  - path: /tmp
+    type: tmpfs
+    options: "size=64m,mode=1777"
+cap_add: []
+ports:
+  - 8080
+  - 8443
+smoke:
+  ready:
+    http: "http://127.0.0.1:8080/ping"
+    expect_status: 200
+  timeout_seconds: 60
+  env:
+    TRAEFIK_PING: "true"
+    TRAEFIK_PING_ENTRYPOINT: web
+    TRAEFIK_ENTRYPOINTS_WEB_ADDRESS: ":8080"
+    TRAEFIK_ENTRYPOINTS_WEBSECURE_ADDRESS: ":8443"
+egress:
+  build:
+    - {host: proxy.golang.org, reason: "licence notices: download the Go modules linked into the shipped binary (module zips verified against the checksum database)"}
+    - {host: sum.golang.org, reason: "Go checksum database"}
+build_bases: []
+exceptions: []
