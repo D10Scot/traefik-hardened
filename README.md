@@ -21,6 +21,8 @@ docker run -d --name traefik \
   --cap-drop ALL \
   --security-opt no-new-privileges=true \
   --user 65532:65532 \
+  -e TRAEFIK_ENTRYPOINTS_WEB_ADDRESS=:8080 \
+  -e TRAEFIK_ENTRYPOINTS_WEBSECURE_ADDRESS=:8443 \
   -p 127.0.0.1:8080:8080 \
   -p 127.0.0.1:8443:8443 \
   ghcr.io/d10scot/traefik:latest
@@ -34,6 +36,9 @@ services:
     image: ghcr.io/d10scot/traefik:latest
     user: "65532:65532"
     read_only: true
+    environment:
+      TRAEFIK_ENTRYPOINTS_WEB_ADDRESS: ":8080"
+      TRAEFIK_ENTRYPOINTS_WEBSECURE_ADDRESS: ":8443"
     tmpfs:
       - /tmp:size=64m,mode=1777
     cap_drop:
@@ -44,6 +49,8 @@ services:
       - "127.0.0.1:8080:8080"
       - "127.0.0.1:8443:8443"
 ```
+
+The image's default entrypoint listens on `:80` only; the two `TRAEFIK_ENTRYPOINTS_*` variables above move it to the unprivileged ports that are published. Or mount your own static config.
 
 Verify before running: [docs/VERIFY.md](docs/VERIFY.md).
 

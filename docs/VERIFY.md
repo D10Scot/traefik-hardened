@@ -28,10 +28,6 @@ gh attestation verify "oci://$IMAGE@$P" --repo D10Scot/traefik-hardened \
 ```
 (Identity strings are PROVISIONAL until sampled from a published digest; see the central STANDARD 8.2.)
 
-To verify a DHI base one level down, see the `verify-bases` job summary of any build, or run
-`cosign verify dhi.io/<repo>@<attestation digest> --key keys/dhi.pub` using the key committed in
-`D10Scot/hardened-images`.
-
 To verify the DHI base one level down (what this repository's `verify-bases` job does on every build), see the
 `verify-bases` job summary of any build, or run `cosign verify dhi.io/traefik@<attestation digest> --key keys/dhi.pub`
 using the key committed in `D10Scot/hardened-images`. The pinned DHI index is in the `Dockerfile` `FROM` lines.
