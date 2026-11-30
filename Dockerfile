@@ -15,7 +15,7 @@ COPY --from=upstream /usr/bin/traefik /traefik
 COPY scripts/collect-notices.sh /collect-notices.sh
 RUN sh /collect-notices.sh /traefik /out
 
-FROM dhi.io/traefik:3.8-debian13@sha256:17238058dd7ef49c64d29b520297cee8cc06b27ef4f01ce379cb0fcc5e9b12bc
+FROM dhi.io/traefik:3.7-debian13@sha256:a1a6c4b4d29204de9dc978d67acc4df16a1c3544efe5427b78c4b263952e6bd5
 ARG APP_VERSION
 LABEL org.opencontainers.image.source="https://github.com/D10Scot/traefik-hardened" \
       org.opencontainers.image.title="traefik" \
