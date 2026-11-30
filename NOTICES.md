@@ -30,6 +30,10 @@ includes the dependency versions DHI actually linked (for example its own bump o
 * Debian packages in the DHI base (`base-files`, `ca-certificates-bundle`, `tzdata`): their copyright files are shipped by DHI
   under `/usr/share/doc/`.
 
+Screening done on the collected texts (2026-11-30): MPL-2.0 text appears in the modules listed in `MPL-2.0-modules.txt`; no module
+at traefik 3.8.0 carries a GPL, LGPL, AGPL, EPL or CDDL licence as its primary licence (the only matches are MPL-2.0's own definition of
+"Secondary Licenses"). Six modules have no licence file at their root (`licence-files=0` in `SOURCES.txt`).
+
 ## What is not covered (known gap)
 
 The embedded dashboard (`webui/`) is bundled from npm packages (React and others) into the binary. Their licence notices
