@@ -52,7 +52,7 @@ services:
 
 The image's default entrypoint listens on `:80` only; the two `TRAEFIK_ENTRYPOINTS_*` variables above move it to the unprivileged ports that are published. Or mount your own static config.
 
-Verify before running: [docs/VERIFY.md](docs/VERIFY.md).
+Verify before running: [docs/VERIFY.md](docs/VERIFY.md). The DHI base one level down: [docs/VERIFY-UPSTREAM.md](docs/VERIFY-UPSTREAM.md).
 
 Things to know when you deploy it:
 
@@ -74,10 +74,12 @@ Things to know when you deploy it:
 
 ## How patches arrive
 
-Renovate (shared preset `renovate/image.json`) pins `dhi.io/traefik:3.8-debian13` by digest. Traefik patch releases and DHI rebuilds
-land as digest bumps that automerge after the 7-day age wait and green required checks; a minor bump (`3.9`) is reviewed and must change
-`APP_VERSION` and both `FROM` lines together (the build fails closed otherwise). A weekly rebuild and rescan covers the gaps between bumps.
-The patch path is **not yet observed**: see [docs/known-defects.md](docs/known-defects.md) KD-004.
+Patch automation is **inactive** today: the central, self-hosted Renovate (shared preset `renovate/image.json`) is in dry run, so it opens
+no pull requests. Until it is on, `dhi.io` digests are bumped by hand. Once on, it is configured to bump `dhi.io/traefik:3.8-debian13`
+digests (no release-age wait; traefik patch releases and DHI rebuilds arrive this way) and automerge them after green required checks,
+and to leave a minor bump (`3.9`) for review: it must change `APP_VERSION` and both `FROM` lines together, and the build fails closed
+otherwise. A weekly rebuild and rescan reuse the pinned digests, so they report new CVEs but do not move the base. See
+[docs/known-defects.md](docs/known-defects.md) KD-004.
 
 ## Licence
 

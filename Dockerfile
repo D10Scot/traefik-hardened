@@ -4,18 +4,18 @@
 ARG APP_VERSION=3.8
 
 # Stage 1: the same pinned DHI image, used only as a source of the binary to inspect (must equal the final FROM below).
-FROM dhi.io/traefik:3.8-debian13@sha256:17238058dd7ef49c64d29b520297cee8cc06b27ef4f01ce379cb0fcc5e9b12bc AS upstream
+FROM dhi.io/traefik:3.8-debian13@sha256:128600c5ec4967ee25e85a7dbc461d38f99e00978e34eee92e0f2dd9f91b5258 AS upstream
 
 # Stage 2: collect the licence notices of exactly the modules linked into that binary (scripts/collect-notices.sh).
 # Fails if the binary's version is not on the APP_VERSION line, or if a module checksum recorded in the binary
 # differs from the checksum-database-verified download. Nothing from this stage but text files reaches the image.
-FROM dhi.io/golang:1.27-dev@sha256:9a8a57d2e4e8b8539d502f819a8fd9d2827b2fe9da344b0d9a10ecff708165cf AS notices
+FROM dhi.io/golang:1.27-dev@sha256:96d806c2db501bfef331362e2e63e046978fe86702beae0024cf0b243eb03bbd AS notices
 ARG APP_VERSION
 COPY --from=upstream /usr/bin/traefik /traefik
 COPY scripts/collect-notices.sh /collect-notices.sh
 RUN sh /collect-notices.sh /traefik /out
 
-FROM dhi.io/traefik:3.8-debian13@sha256:17238058dd7ef49c64d29b520297cee8cc06b27ef4f01ce379cb0fcc5e9b12bc
+FROM dhi.io/traefik:3.8-debian13@sha256:128600c5ec4967ee25e85a7dbc461d38f99e00978e34eee92e0f2dd9f91b5258
 ARG APP_VERSION
 LABEL org.opencontainers.image.source="https://github.com/D10Scot/traefik-hardened" \
       org.opencontainers.image.title="traefik" \
