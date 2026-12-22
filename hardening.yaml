@@ -23,7 +23,6 @@ egress:
   build:
     - {host: proxy.golang.org, reason: "licence notices: download the Go modules linked into the shipped binary (module zips verified against the checksum database)"}
     - {host: sum.golang.org, reason: "Go checksum database"}
-    - {host: storage.googleapis.com, reason: "proxy.golang.org redirects module zip downloads here (same checksum-database verification applies)"}
 build_bases: []
 exceptions:
   - rule: "9.1-healthcheck"
