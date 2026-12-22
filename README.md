@@ -10,6 +10,9 @@ smoke-tested under hardened flags, and re-signed and re-attested by the central 
 [D10Scot/hardened-images](https://github.com/D10Scot/hardened-images). **The executable is DHI's, byte for byte.** This repository
 adds only licence notices and metadata. Why this and not a rebuild: [docs/SLSA.md](docs/SLSA.md). Platforms: linux/amd64 and linux/arm64.
 
+This image is not made or endorsed by Docker or Traefik Labs.
+Docker and the Docker logo are trademarks or registered trademarks of Docker, Inc. in the United States and/or other countries.
+
 Runs as `65532:65532` on a read-only root filesystem with all capabilities dropped. No shell, no package manager.
 
 ## Run
@@ -74,8 +77,9 @@ Things to know when you deploy it:
 
 ## How patches arrive
 
-Patch automation is **inactive** today: the central, self-hosted Renovate (shared preset `renovate/image.json`) is in dry run, so it opens
-no pull requests. Until it is on, `dhi.io` digests are bumped by hand. Once on, it is configured to bump `dhi.io/traefik:3.8-debian13`
+Patch automation has **not been observed** on this repository, and the central, self-hosted Renovate (shared preset
+`renovate/image.json`) does not pick it up until this packaging is on `main`. From central `v0.3.0` it makes real writes (it is no
+longer a dry run). It is configured to bump `dhi.io/traefik:3.8-debian13`
 digests (no release-age wait; traefik patch releases and DHI rebuilds arrive this way) and automerge them after green required checks,
 and to leave a minor bump (`3.9`) for review: it must change `APP_VERSION` and both `FROM` lines together, and the build fails closed
 otherwise. A weekly rebuild and rescan reuse the pinned digests, so they report new CVEs but do not move the base. See

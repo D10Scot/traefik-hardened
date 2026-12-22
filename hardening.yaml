@@ -23,6 +23,7 @@ egress:
   build:
     - {host: proxy.golang.org, reason: "licence notices: download the Go modules linked into the shipped binary (module zips verified against the checksum database)"}
     - {host: sum.golang.org, reason: "Go checksum database"}
+    - {host: google.golang.org, reason: "licence notices: vanity-import lookup for google.golang.org modules when proxy.golang.org redirects the zip to an undeclared host (|direct fallback; source is on github.com). Approved by the repository owner 2026-12-22. See known-defects KD-014."}
 build_bases: []
 exceptions:
   - rule: "9.1-healthcheck"
