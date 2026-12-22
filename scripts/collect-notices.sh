@@ -1,7 +1,7 @@
 #!/bin/sh
 # Collect the licence notices of exactly the code linked into the shipped traefik binary (STANDARD 9.1).
 #
-# Usage: collect-notices.sh <traefik binary> <output dir>      (env: APP_VERSION = the major.minor line, for example 3.8)
+# Usage: collect-notices.sh <traefik binary> <file with its `version` output> <output dir>      (env: APP_VERSION = the major.minor line, for example 3.8)
 #
 # Runs only in the non-final "notices" build stage, never in the final image. It
 #   1. asserts the binary's own version belongs to the declared APP_VERSION line (drift guard),
@@ -14,20 +14,24 @@
 # It writes VERSION and BINARY.sha256 so the smoke test can prove the notices describe the shipped binary.
 set -eu
 
-BIN="${1:?usage: collect-notices.sh <binary> <outdir>}"
-OUT="${2:?usage: collect-notices.sh <binary> <outdir>}"
+U="usage: collect-notices.sh <binary> <version file> <outdir>"
+BIN="${1:?${U}}"
+VERSION_FILE="${2:?${U}}"
+OUT="${3:?${U}}"
 LINE="${APP_VERSION:?APP_VERSION (major.minor) is required}"
 
 unset GONOSUMDB GONOSUMCHECK GOPRIVATE GONOPROXY GOINSECURE
-export GOFLAGS=-mod=readonly GOTOOLCHAIN=local GOPROXY=https://proxy.golang.org GOSUMDB=sum.golang.org GOPATH=/tmp/gopath
+# The pipe (not a comma) falls back to the module's source host on any proxy error. proxy.golang.org redirects some zips to
+# storage.googleapis.com, a shared host the build egress deliberately does not allow. GOSUMDB verifies either way.
+export GOFLAGS=-mod=readonly GOTOOLCHAIN=local GOPROXY='https://proxy.golang.org|direct' GOSUMDB=sum.golang.org GOPATH=/tmp/gopath
 
 die() { echo "collect-notices: $*" >&2; exit 1; }
 
 # 1. version drift guard
-ver="$("${BIN}" version | sed -n 's/^Version:[[:space:]]*//p')"
+ver="$(sed -n 's/^Version:[[:space:]]*//p' "${VERSION_FILE}")"
 case "${ver}" in
   [0-9]*.[0-9]*.[0-9]*) ;;
-  *) die "could not read a x.y.z version from '${BIN} version' (got '${ver}')" ;;
+  *) die "could not read a x.y.z version from the output of '${BIN} version' (got '${ver}')" ;;
 esac
 case "${ver}" in
   "${LINE}".*) ;;

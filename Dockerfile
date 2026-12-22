@@ -13,7 +13,9 @@ FROM dhi.io/golang:1.27-dev@sha256:96d806c2db501bfef331362e2e63e046978fe86702bea
 ARG APP_VERSION
 COPY --from=upstream /usr/bin/traefik /traefik
 COPY scripts/collect-notices.sh /collect-notices.sh
-RUN sh /collect-notices.sh /traefik /out
+# The only step that executes the traefik binary runs without network; the download step below executes no third-party code.
+RUN --network=none /traefik version > /traefik-version.txt
+RUN sh /collect-notices.sh /traefik /traefik-version.txt /out
 
 FROM dhi.io/traefik:3.8-debian13@sha256:128600c5ec4967ee25e85a7dbc461d38f99e00978e34eee92e0f2dd9f91b5258
 ARG APP_VERSION
