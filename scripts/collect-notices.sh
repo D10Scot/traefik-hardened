@@ -63,7 +63,10 @@ while read -r p v s; do
   args="${args} ${p}@${v}"
 done < /tmp/from-binary.txt
 # shellcheck disable=SC2086
-go mod download -json ${args} > /tmp/dl.json
+go mod download -json ${args} > /tmp/dl.json || {
+  grep '"Error":' /tmp/dl.json >&2 || true   # -json reports failures on stdout, so print them or they are lost
+  die "module download failed"
+}
 # one JSON object per module with fields in the order Path, Version, Dir, Sum (asserted by the comparison below)
 sed -n 's/^[[:space:]]*"\(Path\|Version\|Dir\|Sum\)": "\(.*\)",*$/\2/p' /tmp/dl.json > /tmp/dl.fields
 : > /tmp/resolved.txt
